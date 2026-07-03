@@ -19,10 +19,7 @@ public class TckLoader : MonoBehaviour
     private List<GameObject> spawnedLines =
         new List<GameObject>();
 
-    void Start()
-    {
-        LoadTract(tractFileName);
-    }
+    
 
     public void LoadTract(string fileName)
     {
@@ -35,7 +32,7 @@ public class TckLoader : MonoBehaviour
     {
         tractFileName = fileName;
 
-        ClearOldFibers();
+        ClearAllTracts();
 
         string path = Path.Combine(
             UnityEngine.Application.streamingAssetsPath,
@@ -173,7 +170,7 @@ public class TckLoader : MonoBehaviour
         spawnedLines.Add(fiber);
     }
 
-    void ClearOldFibers()
+    public void ClearAllTracts()
     {
         foreach (GameObject g in spawnedLines)
         {
